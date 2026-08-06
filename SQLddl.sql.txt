@@ -1,0 +1,93 @@
+CREATE TABLE Pessoa(
+    CPF VARCHAR(14) PRIMARY KEY,
+    Nome TEXT NOT NULL,
+    Email TEXT NOT NULL,
+    Rua TEXT NOT NULL,
+    Numero INTEGER NOT NULL
+);
+
+CREATE TABLE Pessoa_Telefone(
+    Telefone VARCHAR(15) NOT NULL,
+    CPF VARCHAR(14) NOT NULL,
+    PRIMARY KEY (Telefone, CPF),
+    FOREIGN KEY (CPF) REFERENCES Pessoa(CPF)
+);
+
+CREATE TABLE Leitor(
+    Id_Leitor SERIAL PRIMARY KEY,
+    CPF VARCHAR(14) NOT NULL,
+    FOREIGN KEY (CPF) REFERENCES Pessoa(CPF)
+);
+
+CREATE TABLE Biblioteca(
+    CNPJ_Biblioteca VARCHAR(18) PRIMARY KEY,
+    Telefone VARCHAR(15) NOT NULL,
+    Nome TEXT NOT NULL,
+    Rua TEXT NOT NULL,
+    Numero INTEGER NOT NULL 
+);
+
+CREATE TABLE Biblioteca_Leitor(
+    CNPJ_Biblioteca VARCHAR(18),
+    Id_Leitor INTEGER,
+    PRIMARY KEY (CNPJ_Biblioteca, Id_Leitor),
+    FOREIGN KEY (CNPJ_Biblioteca) REFERENCES Biblioteca(CNPJ_Biblioteca),
+    FOREIGN KEY (Id_Leitor) REFERENCES Leitor(Id_Leitor)
+);
+
+CREATE TABLE Livro(
+    Id_Livro SERIAL PRIMARY KEY,
+    Titulo TEXT NOT NULL,
+    Autor TEXT NOT NULL,
+    Setor TEXT NOT NULL
+);
+
+CREATE TABLE Biblioteca_Livro(
+    CNPJ_Biblioteca VARCHAR(18),
+    Id_Livro INTEGER,
+    PRIMARY KEY (CNPJ_Biblioteca, Id_Livro),
+    FOREIGN KEY (CNPJ_Biblioteca) REFERENCES Biblioteca(CNPJ_Biblioteca),
+    FOREIGN KEY (Id_Livro) REFERENCES Livro(Id_Livro)
+);
+
+CREATE TABLE Leitor_Livro(
+    Id_Leitor INTEGER,
+    Id_Livro INTEGER,
+    Data_Aluguel TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    Data_Devolução DATE NOT NULL,
+    PRIMARY KEY (Id_Leitor, Id_Livro),
+    FOREIGN KEY (Id_Leitor) REFERENCES Leitor(Id_Leitor),
+    FOREIGN KEY (Id_Livro) REFERENCES Livro(Id_Livro)
+);
+
+CREATE TABLE Funcionario(
+    Id_Funcionario SERIAL PRIMARY KEY,
+    CPF VARCHAR(14),
+    CNPJ_Biblioteca VARCHAR(18),
+    FOREIGN KEY (CPF) REFERENCES Pessoa(CPF),
+    FOREIGN KEY (CNPJ_Biblioteca) REFERENCES Biblioteca(CNPJ_Biblioteca)
+);
+
+CREATE TABLE Fornecedor (
+    CNPJ_Fornecedor VARCHAR(18) PRIMARY KEY,
+    Nome TEXT NOT NULL,
+    Rua TEXT NOT NULL,
+    Numero INTEGER NOT NULL,
+    Email TEXT NOT NULL
+);
+
+CREATE TABLE Funcionario_Fornecedor(
+    Id_Funcionario INTEGER,
+    CNPJ_Fornecedor VARCHAR(18),
+    PRIMARY KEY (Id_Funcionario, CNPJ_Fornecedor),
+    FOREIGN KEY (Id_Funcionario) REFERENCES Funcionario(Id_Funcionario),
+    FOREIGN KEY (CNPJ_Fornecedor) REFERENCES Fornecedor(CNPJ_Fornecedor)
+);
+
+CREATE TABLE Biblioteca_Fornecedor(
+    CNPJ_Biblioteca VARCHAR(18),
+    CNPJ_Fornecedor VARCHAR(18),
+    PRIMARY KEY (CNPJ_Biblioteca, CNPJ_Fornecedor),
+    FOREIGN KEY (CNPJ_Biblioteca) REFERENCES Biblioteca(CNPJ_Biblioteca),
+    FOREIGN KEY (CNPJ_Fornecedor) REFERENCES Fornecedor(CNPJ_Fornecedor)
+);

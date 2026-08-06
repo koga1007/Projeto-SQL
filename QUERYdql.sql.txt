@@ -1,0 +1,41 @@
+1
+
+Essa consulta mostra os funcionarios que trabalham na "Biblioteca Central Municipal".
+Essa consulta é importante para a gestão da Biblioteca pois permite identificar
+quais funcionarios trabalham especificamente nessa Biblioteca
+
+
+SELECT B.Nome AS Nome_Biblioteca, P.CPF, P.Nome AS Nome_Funcionario, F.Id_Funcionario
+FROM Pessoa P
+JOIN Funcionario F ON P.CPF = F.CPF
+JOIN Biblioteca B ON F.CNPJ_Biblioteca = B.CNPJ_Biblioteca
+WHERE B.Nome = 'Biblioteca Central Municipal'
+
+
+2
+
+Essa consulta mostra os leitores e a quantidade de livros que cada um alugou.
+Essa consulta é importante para a gestão da biblioteca pois permite identificar
+quais leitores Alugam mais livros.
+
+SELECT P.Nome AS Nome_Leitor, P.CPF, COUNT(LL.Id_Livro) AS Total_Livros_Alugados
+FROM Pessoa P
+JOIN Leitor L ON P.CPF = L.CPF
+JOIN Leitor_Livro LL ON L.Id_Leitor = LL.Id_Leitor
+GROUP BY P.Nome, P.CPF
+HAVING COUNT(LL.Id_Livro) > 0
+
+3
+
+Essa consulta mostra os livros do setor de Tecnologia e quantas vezes foram alugados
+por pessoas que também são funcionários.
+Essa consulta é importante para a gestão da biblioteca pois permite analisar
+o interesse dos funcionários por livros da área de tecnologia.
+
+SELECT L.Titulo, L.Setor, COUNT(LL.Id_Leitor) AS Total_Alugueis
+FROM Livro L
+JOIN Leitor_Livro LL ON L.Id_Livro = LL.Id_Livro
+JOIN Leitor Lt ON LL.Id_Leitor = Lt.Id_Leitor
+JOIN Pessoa P ON Lt.CPF = P.CPF
+WHERE L.Setor = 'Tecnologia' AND P.CPF IN (SELECT CPF FROM Funcionario)
+GROUP BY L.Titulo, L.Setor
